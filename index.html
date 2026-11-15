@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Chetan Utture, Generative AI Engineer: LangGraph agents, advanced RAG, guardrails, evaluations and LLM gateways. Available for full-time roles and freelance AI projects.">
+<meta property="og:title" content="Chetan Utture | Generative AI Engineer">
+<meta property="og:description" content="AI projects, skills, experience and freelance services.">
+<meta property="og:url" content="https://cutture.github.io/">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Chetan Utture Portfolio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one 1040px column; hero pairs the pitch with a career "run trace"; projects as graph-node cards */
+:root {
+  --bg: #f2f4f7; --surface: #ffffff; --ink: #142030; --muted: #5a6677; --line: #d9dee6;
+  --accent: #2b47d4; --accent-soft: #e4e8fb; --ok: #1c7a4f;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f141c; --surface: #171e29; --ink: #e6eaf1; --muted: #98a3b4; --line: #2a3443;
+  --accent: #8ea0ff; --accent-soft: #1f2846; --ok: #5fd39b; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #0f141c; --surface: #171e29; --ink: #e6eaf1; --muted: #98a3b4; --line: #2a3443;
+  --accent: #8ea0ff; --accent-soft: #1f2846; --ok: #5fd39b; color-scheme: dark }
+
+body { background: var(--bg); color: var(--ink); font: 16px/1.6 var(--body); }
+.wrap { max-width: 1040px; margin: 0 auto; padding-block: 56px 72px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 72px; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.15rem; }
+p { margin: 0; }
+.label { font: 500 0.75rem var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+section { display: grid; gap: 24px; }
+.sec-head { display: grid; gap: 6px; }
+.sec-head p { color: var(--muted); max-width: 62ch; }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: start; }
+.hero > * { min-width: 0; }
+.hero h1 { font-size: clamp(2.4rem, 6vw, 3.6rem); letter-spacing: -0.02em; }
+.hero .role { font: 600 1.1rem var(--body); color: var(--accent); margin-top: 8px; }
+.hero .pitch { margin-top: 20px; max-width: 56ch; font-size: 1.05rem; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 6px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none;
+  font: 500 0.9rem var(--body); cursor: pointer; }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.trace { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px;
+  font: 0.8rem/1.9 var(--mono); overflow-x: auto; }
+.trace .row { display: grid; grid-template-columns: 5.5ch 1fr; gap: 12px; white-space: nowrap; }
+.trace .yr { color: var(--muted); }
+.trace .now { color: var(--ok); font-weight: 500; }
+
+/* Stats strip */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); border-block: 1px solid var(--line); }
+.stat { padding: 18px 12px; display: grid; gap: 2px; }
+.stat + .stat { border-left: 1px solid var(--line); }
+.stat b { font: 700 1.7rem var(--display); font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: 0.85rem; }
+
+/* Projects */
+.featured { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.node { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 20px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+.node .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.node ul { margin: 0; padding-left: 18px; display: grid; gap: 6px; font-size: 0.93rem; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font: 0.72rem var(--mono); padding: 3px 8px; border-radius: 4px; background: var(--accent-soft); color: var(--ink); }
+.node.wide { grid-column: 1 / -1; }
+.rag { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0; border-block: 1px solid var(--line); }
+.rag a { padding: 14px 14px 14px 0; text-decoration: none; color: var(--ink); display: grid; gap: 4px; border-right: 1px solid var(--line); }
+.rag a:last-child { border-right: 0; }
+.rag a strong { font-family: var(--display); color: var(--accent); }
+.rag a span { font-size: 0.86rem; color: var(--muted); }
+
+/* Skills */
+.skills { display: grid; grid-template-columns: 14ch 1fr; border-top: 1px solid var(--line); }
+.skills dt, .skills dd { margin: 0; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.skills dt { font: 500 0.78rem var(--mono); text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); padding-top: 15px; }
+.skills dd { font-size: 0.93rem; }
+
+/* Experience */
+.jobs { display: grid; gap: 0; }
+.job { display: grid; grid-template-columns: 17ch 1fr; gap: 24px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.job > * { min-width: 0; }
+.job .when { font: 0.8rem var(--mono); color: var(--muted); padding-top: 3px; }
+.job p { color: var(--muted); font-size: 0.93rem; margin-top: 4px; }
+
+/* Services */
+.services { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.svc { border-top: 2px solid var(--accent); padding-top: 14px; display: grid; gap: 6px; }
+.svc p { color: var(--muted); font-size: 0.93rem; }
+
+/* Contact */
+.contact { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 28px; display: grid; gap: 16px; }
+.contact .lines { display: flex; flex-wrap: wrap; gap: 10px 28px; font: 0.95rem var(--mono); }
+.contact .lines span { user-select: all; }
+
+@media (max-width: 760px) {
+  .hero, .featured, .services { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(3) { border-left: 0; }
+  .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+  .skills { grid-template-columns: 1fr; }
+  .skills dt { border-bottom: 0; padding-bottom: 0; }
+  .job { grid-template-columns: 1fr; gap: 4px; }
+  .rag a { border-right: 0; border-bottom: 1px solid var(--line); }
+  .rag a:last-child { border-bottom: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+<header class="hero">
+  <div>
+    <p class="label">Pune, India · remote-friendly · open to freelance</p>
+    <h1>Chetan Utture</h1>
+    <p class="role">Generative AI Engineer · AI Developer</p>
+    <p class="pitch">I build LLM applications with LangGraph, FastAPI and LiteLLM, mostly agents and RAG systems with guardrails and evals around them. Before that I spent 15 years on .NET and Sitecore platforms for Porsche, PUMA and Ansys, so my AI projects come with tests, Docker and a CI/CD pipeline.</p>
+    <div class="links">
+      <a class="btn primary" href="https://www.linkedin.com/in/chetan-utture-77204139" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://github.com/cutture" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="#contact">Hire me</a>
+    </div>
+  </div>
+  <div class="trace" aria-label="Career timeline">
+    <div class="label" style="margin-bottom:8px">career.run()</div>
+    <div class="row"><span class="yr">2008</span><span>Infosys · Java, Finacle banking</span></div>
+    <div class="row"><span class="yr">2011</span><span>Ansys · .NET MVC, Sitecore 8</span></div>
+    <div class="row"><span class="yr">2018</span><span>Telefonica · VB.NET, PL/SQL, SOAP</span></div>
+    <div class="row"><span class="yr">2019</span><span>MHP · Content Hub, analytics</span></div>
+    <div class="row"><span class="yr">2020</span><span>UDG · Team lead, headless JSS</span></div>
+    <div class="row"><span class="yr">2025</span><span>Yen Digital · .NET Core APIs, AWS</span></div>
+    <div class="row"><span class="yr">2026</span><span>Outskill · AI Engineering Fellowship</span></div>
+    <div class="row now"><span>2026</span><span>AI Engineer · agents, RAG, LLMOps</span></div>
+  </div>
+</header>
+
+<div class="stats">
+  <div class="stat"><b>15+</b><span>years shipping software</span></div>
+  <div class="stat"><b>13</b><span>open-source GenAI projects</span></div>
+  <div class="stat"><b>5</b><span>advanced RAG patterns built</span></div>
+  <div class="stat"><b>2</b><span>agents live on AWS EC2</span></div>
+</div>
+
+<section>
+  <div class="sec-head">
+    <p class="label">Selected work</p>
+    <h2>AI projects</h2>
+  </div>
+  <div class="featured">
+    <article class="node wide">
+      <div class="top"><h3><a href="https://github.com/cutture/TripMateAI" target="_blank" rel="noopener">TripMate AI</a></h3><span class="label">Multi-agent</span></div>
+      <ul>
+        <li>Turns a plain-language trip request into flight options, hotel ideas and a day-by-day itinerary.</li>
+        <li>A LangGraph workflow coordinates four agents: flights (AviationStack), hotels (Tavily), itinerary and a final response agent.</li>
+        <li>Conversation state persists in PostgreSQL behind a FastAPI backend.</li>
+      </ul>
+      <div class="tags"><span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">Groq</span><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span></div>
+    </article>
+    <article class="node wide">
+      <div class="top"><h3>Advanced RAG Patterns</h3><span class="label">Retrieval</span></div>
+      <div class="rag">
+        <a href="https://github.com/cutture/Corrective-Rag-CRAG" target="_blank" rel="noopener"><strong>Corrective RAG</strong><span>Grades chunks, rewrites the query, falls back to web search.</span></a>
+        <a href="https://github.com/cutture/Self-Rag" target="_blank" rel="noopener"><strong>Self-RAG</strong><span>Checks answers are grounded and retries when not.</span></a>
+        <a href="https://github.com/cutture/Agentic_RAG" target="_blank" rel="noopener"><strong>Agentic RAG</strong><span>Pinecone retrieval with a web-search fallback.</span></a>
+        <a href="https://github.com/cutture/Graph-RAG" target="_blank" rel="noopener"><strong>GraphRAG</strong><span>Neo4j knowledge graph queried with generated Cypher.</span></a>
+        <a href="https://github.com/cutture/Multimodal-RAG" target="_blank" rel="noopener"><strong>Multimodal RAG</strong><span>Text, tables and charts from PDFs via a vision model.</span></a>
+      </div>
+      <div class="tags"><span class="tag">LangGraph</span><span class="tag">Pinecone</span><span class="tag">Neo4j</span><span class="tag">Tavily</span></div>
+    </article>
+    <article class="node">
+      <div class="top"><h3><a href="https://github.com/cutture/LangGraph-Code" target="_blank" rel="noopener">LangGraph for Production</a></h3><span class="label">Guardrails + evals</span></div>
+      <ul>
+        <li>Redacts emails and card numbers before they reach the model. The agent pauses for a human before it can send email or delete records.</li>
+        <li>Agent evals on correctness, tool choice, trajectory, latency and safety, plus LLM-as-a-judge.</li>
+        <li>LiteLLM gateway over OpenAI, Anthropic, Gemini and Groq with fallbacks, caching and routing.</li>
+      </ul>
+      <div class="tags"><span class="tag">LangGraph</span><span class="tag">LangChain</span><span class="tag">LiteLLM</span></div>
+    </article>
+    <article class="node">
+      <div class="top"><h3><a href="https://github.com/cutture/MyGPT" target="_blank" rel="noopener">MyGPT</a></h3><span class="label">Deployed agent</span></div>
+      <ul>
+        <li>Streaming chat agent over uploaded documents and live web search, with persistent memory.</li>
+        <li>Containerised and shipped to AWS EC2 through ECR and a GitHub Actions pipeline.</li>
+      </ul>
+      <div class="tags"><span class="tag">FastAPI</span><span class="tag">Gemini</span><span class="tag">ChromaDB</span><span class="tag">Tavily</span><span class="tag">AWS</span></div>
+    </article>
+    <article class="node">
+      <div class="top"><h3><a href="https://github.com/cutture/LangChain-Multi-Agent-Research-System" target="_blank" rel="noopener">Multi-Agent Research System</a></h3><span class="label">Multi-agent</span></div>
+      <ul>
+        <li>A search agent finds sources with Tavily; a reader agent picks the strongest URL and scrapes it.</li>
+        <li>A writer chain drafts the report, then a critic chain scores it and lists strengths and gaps.</li>
+      </ul>
+      <div class="tags"><span class="tag">LangChain</span><span class="tag">OpenAI</span><span class="tag">Tavily</span><span class="tag">Streamlit</span></div>
+    </article>
+    <article class="node">
+      <div class="top"><h3><a href="https://github.com/cutture/Interview-Question-Creator" target="_blank" rel="noopener">Interview Question Creator</a></h3><span class="label">RAG app</span></div>
+      <ul>
+        <li>Upload a PDF and get interview questions with answers, generated over a FAISS index and exported as CSV.</li>
+      </ul>
+      <div class="tags"><span class="tag">LangChain</span><span class="tag">OpenAI</span><span class="tag">FAISS</span><span class="tag">FastAPI</span></div>
+    </article>
+    <article class="node wide">
+      <div class="top"><h3><a href="https://github.com/cutture/Audio-translation" target="_blank" rel="noopener">Audio Translation</a></h3><span class="label">Speech AI</span></div>
+      <ul>
+        <li>Record or upload audio and get it back translated into any of 62 languages, spoken as an MP3.</li>
+        <li>Whisper mislabels the language of accented speech, so the app detects it from the transcript text instead.</li>
+        <li>Google and GitHub OAuth, per-account rate limits, and audio that is never written to disk.</li>
+      </ul>
+      <div class="tags"><span class="tag">Whisper</span><span class="tag">GPT-4.1</span><span class="tag">TTS</span><span class="tag">Flask</span><span class="tag">React</span></div>
+    </article>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><p class="label">Toolkit</p><h2>Skills</h2></div>
+  <dl class="skills">
+    <dt>LLMs</dt><dd>OpenAI, Claude, Gemini, Groq/LLaMA, Ollama, Hugging Face · prompt and context engineering, tool calling, structured output</dd>
+    <dt>Agents</dt><dd>LangGraph, LangChain, CrewAI, Agno, MCP servers (FastMCP), supervisor patterns, human-in-the-loop</dd>
+    <dt>RAG</dt><dd>Chunking, embeddings, hybrid search, reranking, CRAG, Self-RAG, GraphRAG, multimodal and SQL RAG</dd>
+    <dt>Data</dt><dd>Pinecone, ChromaDB, FAISS, Qdrant, LanceDB, Neo4j, PostgreSQL, SQLite, MS SQL, Solr</dd>
+    <dt>LLMOps</dt><dd>LiteLLM gateway, guardrails, PII redaction, DeepEval, LLM-as-a-judge, cost tracking</dd>
+    <dt>Backend</dt><dd>Python, FastAPI, Flask, Streamlit, Gradio, C#/.NET Core, ASP.NET, React, Next.js, TypeScript</dd>
+    <dt>DevOps</dt><dd>Docker, GitHub Actions, Azure DevOps, AWS (EC2, ECR, Lambda), pytest, mypy</dd>
+    <dt>CMS</dt><dd>Sitecore 10 / XM Cloud, SXA, JSS, Helix, Content Hub (certified Sitecore 10 developer)</dd>
+  </dl>
+</section>
+
+<section>
+  <div class="sec-head"><p class="label">Background</p><h2>Experience</h2></div>
+  <div class="jobs">
+    <div class="job"><span class="when">Mar 2026 – now</span><div><h3>Independent AI Engineer</h3><p>Building open-source LLM applications. MyGPT and the LangGraph chatbot run on AWS EC2.</p></div></div>
+    <div class="job"><span class="when">Oct 2025 – Feb 2026</span><div><h3>Senior Sitecore Consultant · Yen Digital</h3><p>.NET Core API integrations, AWS Lambda webhooks, Solr search, multilingual delivery.</p></div></div>
+    <div class="job"><span class="when">Feb 2020 – Dec 2024</span><div><h3>Team Lead · United Digital Group</h3><p>Led Sitecore 10 delivery for Porsche and PUMA; headless JSS + React, Azure DevOps CI/CD, mentoring.</p></div></div>
+    <div class="job"><span class="when">Dec 2018 – Dec 2019</span><div><h3>Consultant · Telefonica / Tech Mahindra, MHP</h3><p>CRM development in VB.NET and PL/SQL in Munich; Content Hub rollout in Ludwigsburg.</p></div></div>
+    <div class="job"><span class="when">Oct 2011 – Oct 2018</span><div><h3>Senior Software Developer · Ansys</h3><p>Led Ansys.com migration to Sitecore; built the .NET MVC sales application.</p></div></div>
+    <div class="job"><span class="when">Jul 2008 – May 2011</span><div><h3>Software Developer · Infosys</h3><p>Finacle banking enhancements in Java; Infosys GEM award.</p></div></div>
+  </div>
+</section>
+
+<section>
+  <div class="sec-head"><p class="label">Freelance</p><h2>What I can build for you</h2><p>Fixed-scope projects or ongoing contracts. Useful if you already run a .NET or CMS platform and want AI added to it.</p></div>
+  <div class="services">
+    <div class="svc"><h3>RAG chatbots on your data</h3><p>Answers from your PDFs, sites, databases and spreadsheets, with citations and an evaluation suite.</p></div>
+    <div class="svc"><h3>AI agents and automation</h3><p>LangGraph or CrewAI agents that call your APIs and tools, with human approval where it matters.</p></div>
+    <div class="svc"><h3>AI for .NET and CMS platforms</h3><p>Search, content generation and personalisation built into the .NET or Sitecore site you already have.</p></div>
+    <div class="svc"><h3>Production hardening</h3><p>Guardrails, PII redaction, evals, LLM gateways and cost control for AI apps already in use.</p></div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <h2>Let's talk</h2>
+  <div class="lines"><span id="email">utture.chetan@gmail.com</span><span>+91 8600852050</span></div>
+  <div class="links" style="margin-top:0">
+    <button class="btn primary" id="copy" type="button">Copy email</button>
+    <a class="btn" href="https://www.linkedin.com/in/chetan-utture-77204139" target="_blank" rel="noopener">Message on LinkedIn</a>
+  </div>
+</section>
+
+</div>
+<script>
+document.getElementById('copy').addEventListener('click', e => {
+  const b = e.currentTarget, t = document.getElementById('email').textContent;
+  navigator.clipboard.writeText(t).then(() => { b.textContent = 'Copied'; },
+    () => { const r = document.createRange(); r.selectNodeContents(document.getElementById('email'));
+      const s = getSelection(); s.removeAllRanges(); s.addRange(r); b.textContent = 'Press Ctrl+C'; });
+});
+</script>
+</body>
+</html>
