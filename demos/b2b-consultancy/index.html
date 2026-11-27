@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f2ec">
+  <meta name="description" content="A concept workflow for reviewing synthetic business inquiries with source-grounded AI assistance.">
+  <title>Kiteframe Advisory — Inquiry review concept</title>
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="src/app.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="wordmark" href="#main"><span class="mark">K</span> Kiteframe <span>ADVISORY</span></a><div class="top-meta"><a class="portfolio-link" href="https://cutture.github.io/#concept-demos">Portfolio overview ↗</a><span class="concept-pill">CONCEPT WORK</span></div></header>
+  <main id="main">
+    <section class="intro"><p class="eyebrow">INQUIRY OPERATIONS · SYNTHETIC DATA</p><h1>Good work starts<br>with a clear next step.</h1><p class="lede">A controlled concept for turning an inquiry into a source-linked brief, an editable reply draft, and an owner task. A person reviews every result.</p><div class="notice"><strong>Concept demo</strong><span>All messages are fictional. Rules are deterministic; no model, network, inbox, or external action is connected. Changes stay in this browser session.</span></div></section>
+    <section class="workspace" aria-label="Inquiry review workspace">
+      <aside class="inbox panel"><div class="panel-heading"><div><p class="eyebrow">WORKSPACE</p><h2>Inquiry queue</h2></div><span id="queue-count" class="count">06</span></div><label for="scenario-select" class="field-label">Synthetic scenario</label><select id="scenario-select"></select><div id="scenario-list" class="scenario-list" aria-label="Available scenarios"></div><p class="fineprint">Sample senders use the reserved <code>example.test</code> domain.</p></aside>
+      <section class="detail panel" aria-label="Selected inquiry and review">
+        <div class="email-head"><div><p class="eyebrow">INCOMING MESSAGE · SIMULATED</p><h2 id="email-subject">Choose a sample</h2></div><span id="state-pill" class="state-pill">Not run</span></div>
+        <div class="sender"><span class="sender-avatar" id="sender-avatar">—</span><div><strong id="sender-name">—</strong><span id="sender-address">—</span></div><time id="received-at"></time></div>
+        <blockquote id="email-body" class="email-body">Select a synthetic inquiry to begin.</blockquote>
+        <div class="run-row"><button id="run-workflow" class="button primary">Analyze sample</button><span id="run-status" role="status" aria-live="polite">No analysis run yet.</span></div>
+        <div id="review-area" hidden>
+          <div id="risk-list" class="risk-list" role="status"></div>
+          <section class="trace-section" aria-label="Workflow run trace"><p class="eyebrow">BOUNDED RUN TRACE</p><ol id="run-trace" class="trace-list"></ol></section>
+          <div class="section-title"><div><p class="eyebrow">SOURCE-LINKED ANALYSIS</p><h2>Lead brief</h2></div><span class="microtag">DETERMINISTIC · 1.0.0</span></div>
+          <div id="facts" class="facts"></div>
+          <div class="two-col"><section class="subpanel"><p class="eyebrow">OPEN QUESTIONS</p><ul id="missing-fields"></ul></section><section class="subpanel"><p class="eyebrow">DISCOVERY CHECKLIST</p><div id="checklist"></div></section></div>
+          <section class="draft-section"><div class="section-title"><div><p class="eyebrow">HUMAN-EDITABLE</p><h2>Reply draft</h2></div><span class="microtag">NEVER SENT</span></div><label for="draft-reply" class="sr-only">Reply draft for review</label><textarea id="draft-reply" maxlength="3000" rows="5"></textarea><p class="help">Edit for accuracy and tone. This demo cannot send messages.</p></section>
+          <section class="task-section"><div class="section-title"><div><p class="eyebrow">INTERNAL FOLLOW-UP</p><h2>Owner task draft</h2></div><span class="microtag">REVIEW REQUIRED</span></div><label for="task-title">Task title</label><input id="task-title" maxlength="160"><label for="task-details">Task details</label><textarea id="task-details" maxlength="1000" rows="2"></textarea></section>
+          <div class="decision-row"><button id="needs-revision" class="button secondary">Needs revision</button><button id="approve-task" class="button primary">Approve internal task</button></div><p id="decision-status" role="status" aria-live="polite"></p>
+        </div>
+      </section>
+    </section>
+    <section class="evaluation panel"><div class="section-title"><div><p class="eyebrow">LEVEL 2 · REPEATABLE QUALITY CHECK</p><h2>Evaluation bench</h2><p class="subtle">Six fixed synthetic cases compare extracted facts and risk states with reviewed labels.</p></div><button id="run-evaluation" class="button secondary">Run evaluation</button></div><div id="metrics" class="metrics" aria-live="polite"></div><div class="table-wrap"><table><thead><tr><th>Case</th><th>Expected state</th><th>Actual state</th><th>Facts</th><th>Risk flags</th><th>Result</th></tr></thead><tbody id="evaluation-cases"></tbody></table></div><p id="evaluation-note" class="fineprint">Evaluation has not been run.</p></section>
+    <footer><span>Kiteframe Advisory · fictional concept</span><span>Made for review, with a person in control.</span><a href="mailto:utture.chetan@gmail.com?subject=Discuss%20a%20similar%20workflow">Discuss a similar workflow ↗</a></footer>
+  </main>
+</body>
+</html>
+
